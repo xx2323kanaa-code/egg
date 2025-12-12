@@ -13,273 +13,111 @@
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
 
   <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background: #111;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    h1, h2, h3 { margin: 0; padding: 0; }
-
+    body { margin:0; padding:0; background:#111; color:#fff; font-family: Arial, sans-serif; -webkit-user-select:none; user-select:none; }
     #topHeader {
-      width: 100%;
-      background: #222;
-      padding: 8px 12px;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      box-sizing: border-box;
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      width:100%; background:#222; padding:8px 12px; display:flex; align-items:center; justify-content:space-between;
+      box-sizing:border-box; position:sticky; top:0; z-index:50;
     }
-    #titleArea h1 { font-size: 18px; margin-bottom: 4px; }
-    #languageLabel { font-size: 12px; color: #aaa; }
+    #titleArea h1 { font-size:18px; margin:0 0 4px 0; }
+    #languageLabel { font-size:12px; color:#aaa; }
 
-    #menuWrapper { position: relative; }
-    #menuToggle {
-      background: #444;
-      color: #fff;
-      border: none;
-      font-size: 20px;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+    #menuWrapper { position:relative; }
+    #menuToggle { background:#444; color:#fff; border:none; font-size:20px; padding:6px 12px; border-radius:6px; cursor:pointer; }
     #menuPanel {
-      position: absolute;
-      right: 0;
-      margin-top: 6px;
-      width: 260px;
-      background: #333;
-      border: 1px solid #555;
-      border-radius: 8px;
-      padding: 10px;
-      z-index: 200;
+      position:absolute; right:0; margin-top:6px; width:270px; background:#333; border:1px solid #555; border-radius:8px;
+      padding:10px; z-index:200;
     }
-    .hidden { display: none; }
-    .menu-section { margin-bottom: 12px; }
-    .menu-section h3 { font-size: 14px; margin-bottom: 6px; }
-    #menuPanel select,
-    #menuPanel input[type="range"] { width: 100%; }
-    #menuPanel span { font-size: 12px; color: #ddd; }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .row > * { flex: 1; }
-
+    .hidden { display:none; }
+    .menu-section { margin-bottom:12px; }
+    .menu-section h3 { font-size:14px; margin:0 0 6px 0; }
+    #menuPanel select, #menuPanel input[type="range"] { width:100%; }
+    #menuPanel span { font-size:12px; color:#ddd; }
+    .row { display:flex; gap:8px; align-items:center; }
+    .row > * { flex:1; }
     #refreshCamsBtn {
-      flex: 0 0 auto;
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: none;
-      background: #555;
-      color: #fff;
-      cursor: pointer;
-      font-size: 12px;
+      flex:0 0 auto; padding:7px 10px; border-radius:8px; border:none; background:#555; color:#fff; cursor:pointer; font-size:12px;
     }
 
-    #appContainer {
-      width: 100%;
-      padding: 8px;
-      box-sizing: border-box;
-    }
-
+    #appContainer { width:100%; padding:8px; box-sizing:border-box; }
     #videoWrapper {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-      position: relative;
-      overflow: hidden;
-      border-radius: 10px;
-      aspect-ratio: 3 / 4;
-      background: #000;
+      width:100%; max-width:420px; margin:0 auto; position:relative; overflow:hidden; border-radius:10px;
+      aspect-ratio: 3 / 4; background:#000;
     }
-
-    #video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #renderCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    #overlaySvg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 3;
-      pointer-events: none;
-    }
+    #video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none; }
+    #renderCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
+    #overlaySvg { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
 
     /* DEBUG HUD */
     #debugHud {
-      position: fixed;
-      top: 8px;
-      left: 8px;
-      width: min(520px, calc(100vw - 16px));
-      max-height: min(46vh, calc(100vh - 16px));
-      z-index: 9999;
-      background: rgba(0,0,0,0.62);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 10px;
-      overflow: hidden;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
+      position:fixed; top:8px; left:8px; width:min(520px, calc(100vw - 16px));
+      max-height:min(46vh, calc(100vh - 16px)); z-index:9999;
+      background:rgba(0,0,0,0.62); border:1px solid rgba(255,255,255,0.18); border-radius:10px; overflow:hidden;
+      backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); display:none;
     }
-    #debugHudHeader {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      background: rgba(0,0,0,0.35);
-    }
-    #debugHudTitle {
-      font-size: 12px;
-      color: #fff;
-      font-weight: bold;
-      letter-spacing: 0.2px;
-    }
-    #debugHudBtns {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .hudBtn {
-      padding: 6px 10px;
-      font-size: 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      cursor: pointer;
-    }
-    .hudBtn:active { transform: translateY(1px); }
-    #debugHudBody {
-      padding: 8px 10px;
-      overflow: auto;
-      max-height: calc(46vh - 44px);
-    }
-    #debugText {
-      margin: 0;
-      font-size: 11px;
-      line-height: 1.35;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: rgba(255,255,255,0.92);
-    }
-    #hudHint {
-      font-size: 11px;
-      color: rgba(255,255,255,0.75);
-      margin-top: 6px;
-    }
+    #debugHudHeader { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px;
+      border-bottom:1px solid rgba(255,255,255,0.12); background:rgba(0,0,0,0.35); }
+    #debugHudTitle { font-size:12px; color:#fff; font-weight:bold; letter-spacing:0.2px; }
+    #debugHudBtns { display:flex; gap:6px; align-items:center; }
+    .hudBtn { padding:6px 10px; font-size:11px; border-radius:8px; border:1px solid rgba(255,255,255,0.18);
+      background:rgba(255,255,255,0.08); color:#fff; cursor:pointer; }
+    .hudBtn:active { transform:translateY(1px); }
+    #debugHudBody { padding:8px 10px; overflow:auto; max-height:calc(46vh - 44px); }
+    #debugText { margin:0; font-size:11px; line-height:1.35; white-space:pre-wrap; word-break:break-word; color:rgba(255,255,255,0.92); }
+    #hudHint { font-size:11px; color:rgba(255,255,255,0.75); margin-top:6px; }
 
     /* ===== Hand SVG ===== */
-    .hand-svg { display: none; }
-    .hand-svg.active { display: block; }
+    .hand-svg { display:none; }
+    .hand-svg.active { display:block; }
 
-    .palm-line { stroke: #fff; stroke-width: 3; fill: none; }
-    .wrist-line { stroke: #fff; stroke-width: 4; }
+    .palm-line { stroke:#fff; stroke-width:3; fill:none; }
+    .wrist-line { stroke:#fff; stroke-width:4; }
 
-    .finger { stroke: #ff0; stroke-width: 3; fill: none; }
-    .finger-joint { fill: #000; stroke: #ff0; stroke-width: 3; }
+    .finger { stroke:#ff0; stroke-width:3; fill:none; }
+    .finger-joint { fill:#000; stroke:#ff0; stroke-width:3; }
 
     /* generic locked (yellow x2) */
-    .hand-svg.locked .finger,
-    .hand-svg.locked .finger-joint { stroke-width: 6; }
+    .hand-svg.locked .finger, .hand-svg.locked .finger-joint { stroke-width:6; }
 
     /* relaxed locked (全体黄色) */
-    #handRelaxed.locked line,
-    #handRelaxed.locked rect { stroke: #ff0; stroke-width: 6; }
-    #handRelaxed.locked circle { stroke: #ff0; stroke-width: 3; fill: #000; }
+    #handRelaxed.locked line, #handRelaxed.locked rect { stroke:#ff0; stroke-width:6; }
+    #handRelaxed.locked circle { stroke:#ff0; stroke-width:3; fill:#000; }
 
     /* EGG: lock時は「4本だけ」白・2倍 */
-    #handEgg.locked .egg-finger { stroke: #fff !important; stroke-width: 6 !important; }
-    #handEgg.locked .egg-joint  { stroke: #fff !important; stroke-width: 6 !important; fill: #000 !important; }
+    #handEgg.locked .egg-finger { stroke:#fff !important; stroke-width:6 !important; }
+    #handEgg.locked .egg-joint  { stroke:#fff !important; stroke-width:6 !important; fill:#000 !important; }
 
-    .phone-body { fill: #00f; stroke: #00f; stroke-width: 2; }
-    .pen-body { stroke: #0f0; stroke-width: 4; fill: none; }
-    .key-body { fill: #0cf; stroke: #0cf; stroke-width: 2; }
-    .salute-line { stroke: #ccc; stroke-width: 4; }
-    .salute-palm { stroke: #666; stroke-width: 3; fill: none; }
+    .phone-body { fill:#00f; stroke:#00f; stroke-width:2; }
+    .pen-body { stroke:#0f0; stroke-width:4; fill:none; }
+    .key-body { fill:#0cf; stroke:#0cf; stroke-width:2; }
+    .salute-line { stroke:#ccc; stroke-width:4; }
+    .salute-palm { stroke:#666; stroke-width:3; fill:none; }
 
-    #overlayHud { fill: #fff; font-size: 12px; }
+    #overlayHud { fill:#fff; font-size:12px; }
 
-    #resultArea { text-align: center; margin-top: 10px; }
-    #result { font-size: 16px; margin-bottom: 4px; }
-    #status {
-      font-size: 13px;
-      color: #ccc;
-      min-height: 1.2em;
-      white-space: pre-line;
-    }
+    #resultArea { text-align:center; margin-top:10px; }
+    #result { font-size:16px; margin-bottom:4px; }
+    #status { font-size:13px; color:#ccc; min-height:1.2em; white-space:pre-line; }
 
-    #controlPanel { margin-top: 12px; text-align: center; }
-    .sim-btn {
-      width: 58px;
-      height: 50px;
-      margin: 3px;
-      font-size: 12px;
-      background: #444;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    #simEgg   { background: #fff; color: #000; }
-    #simPen   { background: #0f0; color: #000; }
-    #simPhone { background: #0af; color: #000; }
-    #simKey   { background: #fa0; color: #000; }
-    #simSalute{ background: #f0f; color: #000; }
+    #controlPanel { margin-top:12px; text-align:center; }
+    .sim-btn { width:58px; height:50px; margin:3px; font-size:12px; background:#444; color:#fff; border:none; border-radius:8px; cursor:pointer; }
+    #simEgg { background:#fff; color:#000; }
+    #simPen { background:#0f0; color:#000; }
+    #simPhone { background:#0af; color:#000; }
+    #simKey { background:#fa0; color:#000; }
+    #simSalute { background:#f0f; color:#000; }
 
     #miniOpenBtn, #lockBtn, #relaxBtn {
-      padding: 6px 12px;
-      font-size: 13px;
-      margin: 4px;
-      border-radius: 16px;
-      border: none;
-      background: #555;
-      color: #fff;
-      cursor: pointer;
+      padding:6px 12px; font-size:13px; margin:4px; border-radius:16px; border:none; background:#555; color:#fff; cursor:pointer;
     }
     #startCameraBtn {
-      margin-top: 10px;
-      padding: 10px 20px;
-      font-size: 15px;
-      background: #0a7;
-      color: #fff;
-      border: none;
-      border-radius: 20px;
-      cursor: pointer;
+      margin-top:10px; padding:10px 20px; font-size:15px; background:#0a7; color:#fff; border:none; border-radius:20px; cursor:pointer;
     }
 
-    @media (max-width: 480px) {
-      #titleArea h1 { font-size: 16px; }
-      #menuPanel { width: 220px; }
-      #videoWrapper { max-width: 100%; }
-      #debugHud { width: calc(100vw - 16px); }
+    @media (max-width:480px) {
+      #titleArea h1 { font-size:16px; }
+      #menuPanel { width:230px; }
+      #videoWrapper { max-width:100%; }
+      #debugHud { width:calc(100vw - 16px); }
     }
   </style>
 </head>
@@ -297,7 +135,7 @@
   </div>
   <div id="debugHudBody">
     <pre id="debugText">Loading...</pre>
-    <div id="hudHint">Tip: menu ≡ → enable “Debug HUD” to help Ota-sensei compare devices.</div>
+    <div id="hudHint">Tip: menu ≡ → enable “Debug HUD” to help compare devices.</div>
   </div>
 </div>
 
@@ -314,18 +152,25 @@
       <div class="menu-section">
         <h3>Camera (deviceId)</h3>
         <div class="row">
-          <select id="cameraSelect">
-            <option value="">(loading...)</option>
-          </select>
+          <select id="cameraSelect"><option value="">(loading...)</option></select>
           <button id="refreshCamsBtn" title="Refresh camera list">↻</button>
         </div>
         <span id="cameraHint">Tip: refresh after granting permission to get labels.</span>
       </div>
 
       <div class="menu-section">
+        <h3>Show BASIC</h3>
+        <select id="basicSelect">
+          <option value="off" selected>OFF (default)</option>
+          <option value="on">ON</option>
+        </select>
+        <span>OFF hides BASIC boxes/labels (reduces noise). EGG/PHONE/PEN/KEY still show.</span>
+      </div>
+
+      <div class="menu-section">
         <h3>Debug HUD</h3>
         <select id="debugHudSelect">
-          <option value="off">OFF</option>
+          <option value="off" selected>OFF</option>
           <option value="on">ON</option>
         </select>
         <span>Shows deviceId/labels/fps/backend/security and detection summary.</span>
@@ -382,19 +227,19 @@
         <circle cx="140" cy="75" r="4" fill="#ccc"/>
       </g>
 
-      <!-- EGG (NEW): RELAXに近いが、親指はそのまま / 4本は手のひら側へ短縮 -->
+      <!-- EGG -->
       <g id="handEgg" class="hand-svg">
         <rect x="80" y="90" width="60" height="70" rx="20" ry="20" class="palm-line" />
         <line x1="100" y1="160" x2="100" y2="188" class="wrist-line" />
         <line x1="120" y1="160" x2="120" y2="188" class="wrist-line" />
         <circle cx="110" cy="160" r="4" fill="#ccc" />
 
-        <!-- thumb (unchanged, gray) -->
+        <!-- thumb unchanged -->
         <line x1="88" y1="115" x2="70" y2="125" stroke="#ccc" stroke-width="3" fill="none"/>
         <circle cx="88" cy="115" r="4" fill="#ccc"/>
         <circle cx="70" cy="125" r="4" fill="#ccc"/>
 
-        <!-- 4 fingers: yellow but shortened (about half shift to palm) -->
+        <!-- 4 fingers shortened -->
         <line x1="96"  y1="90" x2="96"  y2="78" class="finger egg-finger"/>
         <circle cx="96"  cy="90" r="4" class="finger-joint egg-joint"/>
         <circle cx="96"  cy="78" r="4" class="finger-joint egg-joint"/>
@@ -510,7 +355,6 @@
   </div>
 
   <div id="controlPanel">
-    <!-- NONEは廃止 → EGGをここへ -->
     <button id="simEgg" class="sim-btn">EGG</button>
     <button id="simPen" class="sim-btn">Pen</button>
     <button id="simPhone" class="sim-btn">Phone</button>
@@ -545,6 +389,7 @@
   const cameraSelect = document.getElementById('cameraSelect');
   const refreshCamsBtn = document.getElementById('refreshCamsBtn');
 
+  const basicSelect  = document.getElementById('basicSelect');
   const debugHudSelect = document.getElementById('debugHudSelect');
 
   const maxResultsInput = document.getElementById('maxResults');
@@ -593,6 +438,9 @@
   let freezeGroup = 'none';
   let freezeBoxes = [];
 
+  // demo freeze (NEW): pressing demo buttons pauses detection for 2 seconds
+  let demoFreezeUntil = 0;
+
   let latestObjects = [];
   let latestHudLine = 'Model: not loaded';
 
@@ -623,6 +471,13 @@
   function getFreezeDurationMs() {
     return (parseInt(freezeSlider.value, 10) || 3) * 1000;
   }
+  function showBasic() {
+    return basicSelect.value === 'on';
+  }
+
+  function startDemoFreeze(ms = 2000) {
+    demoFreezeUntil = performance.now() + ms;
+  }
 
   function activateHand(group) {
     allHands.forEach(g => g.classList.remove('active'));
@@ -646,36 +501,46 @@
       case 'phone': return { stroke: '#00aaff', fill: 'rgba(0,170,255,0.20)', text: '#00aaff' };
       case 'pen':   return { stroke: '#ffff00', fill: 'rgba(255,255,0,0.20)', text: '#ffff00' };
       case 'key':   return { stroke: '#ffffff', fill: 'rgba(255,255,255,0.15)', text: '#ffffff' };
-      case 'egg':   return { stroke: '#dddddd', fill: 'rgba(220,220,220,0.15)', text: '#ffffff' };
+      case 'egg':   return { stroke: '#ffffff', fill: 'rgba(255,255,255,0.18)', text: '#ffffff' }; // white 강조
       default:      return { stroke: '#888888', fill: 'rgba(136,136,136,0.12)', text: '#cccccc' };
     }
   }
 
-  function mapCocoToGroup(className) {
-    const c = className.toLowerCase();
+  function bboxRatio(bbox) {
+    if (!bbox || bbox.length < 4) return null;
+    const w = bbox[2], h = bbox[3];
+    if (!w || !h) return null;
+    return w / Math.max(1, h);
+  }
 
+  // UPDATED: map uses bbox too, so "round-ish" can become EGG instead of BASIC
+  function mapCocoToGroup(className, bbox) {
+    const c = (className || '').toLowerCase();
     if (c === 'person') return 'ignore';
 
+    // phone
     if (c === 'cell phone' || c === 'tv') return 'phone';
 
-    if (['scissors','toothbrush','knife','fork','spoon','book','hair drier'].includes(c)) {
-      return 'pen';
-    }
+    // pen-ish
+    if (['scissors','toothbrush','knife','fork','spoon','book','hair drier'].includes(c)) return 'pen';
 
-    // EGG: frisbee / ball / round foods などで寄せる（light bulbはCOCOに無い）
+    // key-ish
+    if (['wine glass','baseball bat','umbrella'].includes(c)) return 'key';
+
+    // EGG (explicit)
     if ([
       'frisbee','sports ball',
       'donut','pizza','cake',
-      'orange','apple','banana',
-      'hot dog','sandwich',
-      'broccoli','carrot'
-    ].includes(c)) {
-      return 'egg';
-    }
+      'orange','apple',
+      'clock' // round-ish object frequently detected
+    ].includes(c)) return 'egg';
 
-    // key-ish (既存)
-    if (['wine glass','baseball bat','umbrella'].includes(c)) {
-      return 'key';
+    // EGG heuristic: if bbox is close to square/round, promote to EGG (prevents falling into BASIC)
+    const r = bboxRatio(bbox);
+    if (r !== null) {
+      const rr = Math.max(r, 1 / r); // symmetry
+      // "round-ish" => EGG
+      if (rr <= 1.35) return 'egg';
     }
 
     return 'basic';
@@ -683,16 +548,13 @@
 
   async function loadModelIfNeeded() {
     if (model) return;
-
     statusEl.textContent = 'Loading object detection model (COCO-SSD)...';
     hudText.textContent = 'Loading COCO-SSD...';
 
     try {
       if (window.tf && tf.getBackend && tf.setBackend) {
         const cur = tf.getBackend();
-        if (cur !== 'webgl') {
-          await tf.setBackend('webgl');
-        }
+        if (cur !== 'webgl') await tf.setBackend('webgl');
       }
     } catch (e) {
       console.warn('webgl backend failed, fallback to cpu', e);
@@ -700,7 +562,6 @@
     }
 
     model = await cocoSsd.load();
-
     statusEl.textContent = 'Model loaded. Tap "Start Camera".';
     latestHudLine = 'Model: COCO-SSD loaded';
     hudText.textContent = latestHudLine;
@@ -721,9 +582,7 @@
     }
 
     try {
-      const tmp = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' } }, audio: false
-      });
+      const tmp = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' } }, audio:false });
       tmp.getTracks().forEach(t => t.stop());
     } catch (e) {
       console.warn('warm-up failed:', e);
@@ -750,12 +609,7 @@
       const guess = guessFacingFromLabel(label);
       camInfo.set(cam.deviceId, { label, guess });
 
-      camsSnapshot.push({
-        idx,
-        deviceId: cam.deviceId,
-        label: label || '(no label)',
-        guess
-      });
+      camsSnapshot.push({ idx, deviceId: cam.deviceId, label: label || '(no label)', guess });
 
       const opt = document.createElement('option');
       opt.value = cam.deviceId;
@@ -783,7 +637,6 @@
       renderCanvas.width = w;
       renderCanvas.height = h;
     }
-
     renderCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
@@ -798,7 +651,6 @@
     const sh = ch / scale;
     const sx = (vw - sw) / 2;
     const sy = (vh - sh) / 2;
-
     return { vw, vh, cw, ch, scale, sx, sy, sw, sh };
   }
 
@@ -856,7 +708,7 @@
     const tfm = getCoverTransform();
     const mirrored = shouldMirrorDisplay();
 
-    renderCtx.clearRect(0, 0, tfm.cw, tfm.cw);
+    renderCtx.clearRect(0, 0, tfm.cw, tfm.ch);
 
     if (mirrored) {
       renderCtx.save();
@@ -879,6 +731,13 @@
       if (!detectRunning) return;
 
       const now = performance.now();
+
+      // DEMO FREEZE (NEW): allow 2 seconds to see demo & press Lock
+      if (now < demoFreezeUntil) {
+        latestHudLine = 'DEMO freeze (2s) — press Lock if needed';
+        setTimeout(loop, 200);
+        return;
+      }
 
       if (lockActive) {
         latestHudLine = 'Locked: detection paused.';
@@ -917,8 +776,12 @@
         const objects = [];
         for (const p of predictions) {
           if (p.score < scoreThr) continue;
-          const group = mapCocoToGroup(p.class);
+
+          const group = mapCocoToGroup(p.class, p.bbox);
           if (group === 'ignore') continue;
+
+          // BASIC display toggle (NEW): hide BASIC by default
+          if (group === 'basic' && !showBasic()) continue;
 
           objects.push({
             bbox: p.bbox,
@@ -953,9 +816,7 @@
 
         activateHand(dominant);
         resultEl.textContent =
-          dominant === 'none'
-            ? 'State: RELAXED'
-            : `State: ${dominant.toUpperCase()} group detected`;
+          dominant === 'none' ? 'State: RELAXED' : `State: ${dominant.toUpperCase()} group detected`;
 
         if (dominant !== 'none') {
           const count = lastGroups.filter(g => g === dominant).length;
@@ -986,12 +847,6 @@
     };
 
     loop();
-  }
-
-  function getSelectedCameraLabel() {
-    const id = cameraSelect.value;
-    const info = camInfo.get(id);
-    return info?.label || '(no label)';
   }
 
   function getTrackInfo() {
@@ -1034,23 +889,23 @@
 
       try {
         stream = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: {
-            deviceId: { exact: deviceId },
-            width:  { ideal: 1280 },
-            height: { ideal: 720 },
-            frameRate: { ideal: 30, max: 30 }
+          audio:false,
+          video:{
+            deviceId:{ exact: deviceId },
+            width:{ ideal:1280 },
+            height:{ ideal:720 },
+            frameRate:{ ideal:30, max:30 }
           }
         });
       } catch (e) {
         console.warn('deviceId exact failed. fallback to environment:', e);
         stream = await navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: {
-            facingMode: { ideal: 'environment' },
-            width:  { ideal: 1280 },
-            height: { ideal: 720 },
-            frameRate: { ideal: 30, max: 30 }
+          audio:false,
+          video:{
+            facingMode:{ ideal:'environment' },
+            width:{ ideal:1280 },
+            height:{ ideal:720 },
+            frameRate:{ ideal:30, max:30 }
           }
         });
       }
@@ -1059,20 +914,13 @@
 
       video.onloadedmetadata = async () => {
         await video.play();
-
         latestHudLine = makeSvgHudLine();
         hudText.textContent = latestHudLine;
 
         statusEl.textContent = 'Camera started. Show objects in front of the camera.';
 
-        if (!drawRunning) {
-          drawRunning = true;
-          drawLoop();
-        }
-        if (!detectRunning) {
-          detectRunning = true;
-          runDetectionLoop();
-        }
+        if (!drawRunning) { drawRunning = true; drawLoop(); }
+        if (!detectRunning) { detectRunning = true; runDetectionLoop(); }
       };
 
     } catch (e) {
@@ -1112,6 +960,7 @@
     const scoreThr = getScoreThreshold();
     const maxRes = getMaxResults();
     const freezeRemain = Math.max(0, Math.round(freezeUntil - performance.now()));
+    const demoRemain = Math.max(0, Math.round(demoFreezeUntil - performance.now()));
 
     const camLines = camsSnapshot.length
       ? camsSnapshot.map(c => `  [${c.idx}] ${c.guess.padEnd(7)} id=${c.deviceId.slice(0,6)}…  label=${c.label}`).join('\n')
@@ -1119,7 +968,7 @@
 
     const detSummary =
       `count=${lastObjectsCount}, dominant=${lastDominant}, bestScore=${(lastBestScore*100).toFixed(1)}%` +
-      `, lock=${lockActive}, freezeRemain=${freezeRemain}ms, freezeGroup=${freezeGroup}` +
+      `, lock=${lockActive}, freezeRemain=${freezeRemain}ms, demoRemain=${demoRemain}ms` +
       (lastDetectError ? `\n  lastError=${lastDetectError}` : '');
 
     return `=== DEVICE / SECURITY ===
@@ -1153,6 +1002,7 @@ drawFPS: ${drawFps} fps
 detectFPS: ${detectFps} fps
 scoreThreshold: ${(scoreThr*100).toFixed(0)}%
 maxResults: ${maxRes}
+showBasic: ${showBasic()}
 
 === DETECTION SUMMARY ===
 ${detSummary}
@@ -1198,13 +1048,17 @@ ${detSummary}
     statusEl.textContent = 'DEBUG HUD printed to console.';
   }
 
-  menuToggle.addEventListener('click', () => {
-    menuPanel.classList.toggle('hidden');
-  });
+  // ===== UI binds =====
+  menuToggle.addEventListener('click', () => menuPanel.classList.toggle('hidden'));
 
   refreshCamsBtn.addEventListener('click', async () => {
     statusEl.textContent = 'Refreshing camera list...';
     await populateCameras();
+    updateHud();
+  });
+
+  basicSelect.addEventListener('change', () => {
+    statusEl.textContent = showBasic() ? 'BASIC display: ON' : 'BASIC display: OFF (default)';
     updateHud();
   });
 
@@ -1213,46 +1067,55 @@ ${detSummary}
     updateHud();
   });
 
-  maxResultsInput.addEventListener('input', () => {
-    maxResultsValue.textContent = maxResultsInput.value;
-  });
-  scoreSlider.addEventListener('input', () => {
-    scoreValue.textContent = `${scoreSlider.value} %`;
-  });
-  freezeSlider.addEventListener('input', () => {
-    freezeValue.textContent = `${freezeSlider.value} sec`;
-  });
+  maxResultsInput.addEventListener('input', () => maxResultsValue.textContent = maxResultsInput.value);
+  scoreSlider.addEventListener('input', () => scoreValue.textContent = `${scoreSlider.value} %`);
+  freezeSlider.addEventListener('input', () => freezeValue.textContent = `${freezeSlider.value} sec`);
 
   cameraSelect.addEventListener('change', () => {
     if (stream) startCamera();
     updateHud();
   });
 
-  // ===== Simulation buttons =====
+  // ===== Demo buttons: now freeze 2s so you can see & press Lock =====
   simEggBtn.addEventListener('click', () => {
     activateHand('egg');
     resultEl.textContent = 'State: EGG (simulation)';
-    statusEl.textContent = 'Simulation: EGG (concept: frisbee/ball/bulb-ish).';
+    statusEl.textContent = 'Simulation: EGG (2s freeze). Press Lock if needed.';
+    latestHudLine = 'EGG (simulation)';
+    startDemoFreeze(2000);
+    updateHud();
   });
   simPenBtn.addEventListener('click', () => {
     activateHand('pen');
     resultEl.textContent = 'State: PEN (simulation)';
-    statusEl.textContent = 'Simulation: Pen grip';
+    statusEl.textContent = 'Simulation: Pen grip (2s freeze). Press Lock if needed.';
+    latestHudLine = 'PEN (simulation)';
+    startDemoFreeze(2000);
+    updateHud();
   });
   simPhoneBtn.addEventListener('click', () => {
     activateHand('phone');
     resultEl.textContent = 'State: PHONE (simulation)';
-    statusEl.textContent = 'Simulation: Phone support';
+    statusEl.textContent = 'Simulation: Phone support (2s freeze). Press Lock if needed.';
+    latestHudLine = 'PHONE (simulation)';
+    startDemoFreeze(2000);
+    updateHud();
   });
   simKeyBtn.addEventListener('click', () => {
     activateHand('key');
     resultEl.textContent = 'State: KEY (simulation)';
-    statusEl.textContent = 'Simulation: Key pinch';
+    statusEl.textContent = 'Simulation: Key pinch (2s freeze). Press Lock if needed.';
+    latestHudLine = 'KEY (simulation)';
+    startDemoFreeze(2000);
+    updateHud();
   });
   simSaluteBtn.addEventListener('click', () => {
     activateHand('salute');
     resultEl.textContent = 'State: SALUTE (simulation)';
-    statusEl.textContent = 'Simulation: Salute pose';
+    statusEl.textContent = 'Simulation: Salute pose (2s freeze). Press Lock if needed.';
+    latestHudLine = 'SALUTE (simulation)';
+    startDemoFreeze(2000);
+    updateHud();
   });
 
   // ===== Lock / Mini-Open / Full Relax =====
@@ -1303,6 +1166,7 @@ ${detSummary}
     freezeUntil = 0;
     freezeBoxes = [];
     freezeGroup = 'none';
+    demoFreezeUntil = 0;
 
     activateHand('none');
     lockBtn.textContent = 'Lock';
@@ -1312,16 +1176,13 @@ ${detSummary}
     updateHud();
   });
 
-  startCamBtn.addEventListener('click', () => {
-    startCamera();
-    updateHud();
-  });
+  startCamBtn.addEventListener('click', () => { startCamera(); updateHud(); });
 
   hudCopyBtn.addEventListener('click', () => copyHud());
   hudLogBtn.addEventListener('click', () => logHud());
   hudCloseBtn.addEventListener('click', () => setHudVisible(false));
 
-  setInterval(() => { updateHud(); }, 350);
+  setInterval(() => updateHud(), 350);
 
   window.addEventListener('load', async () => {
     maxResultsValue.textContent = maxResultsInput.value;
@@ -1331,7 +1192,6 @@ ${detSummary}
     setHudVisible(false);
     updateHud();
   });
-
 })();
 </script>
 
